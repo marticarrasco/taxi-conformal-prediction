@@ -27,11 +27,32 @@
     "seed": 2026,
     "source": "0.5 N(5,1) + 0.5 N(15,1), pérdida cuantílica"
   },
+  "rango": {
+    "command": "python -m taxi.diagrams",
+    "nominal": 0.8,
+    "pdf_sha256": "52d1b75605288e7b01ec7ae56d5bb5a546c03b5b9940af7c4aab830c994d3797",
+    "seed": 2026,
+    "source": "Ejemplo de nueve residuos y corrección CQR"
+  },
+  "reloj": {
+    "command": "python -m taxi.diagrams",
+    "nominal": 0.8,
+    "pdf_sha256": "104df60427c065eda30ddc128e2e0f09f2b8b8adb75ddba6f430479fe346464d",
+    "seed": 2026,
+    "source": "Cronología y CDF con kappa=2"
+  },
   "rutas": {
     "command": "python -m taxi.eda",
     "nominal": null,
     "pdf_sha256": "9e8f16bd3e86db904c13dc728280c9ac21fa308e6813176ecd4308a8c1fb89a7",
     "seed": 2026,
     "source": "results/data1..3.json, results/routes.csv"
+  },
+  "sintesis": {
+    "command": "python -m taxi.sim",
+    "nominal": 0.8,
+    "pdf_sha256": "7e4257ca2c26e779860101ccd0075151d8c3e1df121572db2d3e139deee6454b",
+    "seed": 2026,
+    "source": "results/synthetic.csv"
   }
 }

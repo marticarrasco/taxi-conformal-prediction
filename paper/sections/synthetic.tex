@@ -1,0 +1,19 @@
+\section{Experimentos con leyes conocidas}
+Generamos doce réplicas por escenario, cada una con tres bloques independientes de mil observaciones para ajuste, calibración y evaluación. Usamos semilla 2026 y unidades de minutos. Cada observación tiene un grupo equiprobable entre dos opciones. En cada grupo ajustamos mediana y deciles empíricos del primer bloque. Calibramos conjuntamente en el segundo y comparamos sobre las mismas observaciones del tercero. Aquí trabajamos en la recta completa, sin recortar en cero. Algunas normales admiten valores negativos y son controles abstractos.
+
+La normal base tiene media 20 y desviación 2. En dos escalas la desviación es 2 o 6 según el grupo. La exponencial tiene media 10 y la lognormal es $12\exp(0{,}7Z)$ para $Z$ normal estándar. La mezcla equiprobable usa medias 14 y 26 con desviación 2. En el salto duplicamos la desviación base a mitad del tercer bloque. En la deriva gradual crece linealmente de 2 a 4 durante ese bloque.
+
+El oráculo central conoce la ley del instante y del grupo. En la mezcla resuelve por bisección con interpolación de Brent la ecuación $[\Phi((r-6)/2)+\Phi((r+6)/2)]/2=0{,}9$ para el semiancho $r$ alrededor de 20. ACI usa los errores CQR de calibración fijos, paso $0{,}005$ y actualiza antes de la predicción siguiente o doce posiciones después de ese momento (ACI12).
+\begin{table}[htbp]\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}\toprule
+Ley & Central & Simétrico & CQR & ACI & ACI12\\\midrule
+\filas tables/sim.tex
+\bottomrule\end{tabular}
+\caption{Simulación al 80\,\%. Cada celda combina fracción cubierta y anchura media en minutos sobre 12\,000 predicciones. Se conservan las anchuras infinitas.}\label{tab:sim}
+\end{table}
+\graf{1}{sintesis}{Simulación del cuadro~\ref{tab:sim}. La línea vertical marca el objetivo de cobertura. A la derecha solo pueden representarse las medias finitas. Las dos versiones de ACI se solapan en varios escenarios.}
+
+El cuadro~\ref{tab:sim} y la figura~\ref{fig:sintesis} contradicen la idea de que CQR deba acortar siempre. En la exponencial, el simétrico mide 18,14 minutos y CQR 21,74. El mínimo poblacional de 16,09 cubrió una fracción 0,8005. Para la lognormal minimizar numéricamente \eqref{eq:width} con $Q(u)=12\exp(0{,}7\Phi^{-1}(u))$ dio 19,83 minutos con cobertura simulada 0,7991, frente a los 24,54 del central. En cambio, en la bimodal CQR ahorra unos dos minutos frente al simétrico.
+
+Después del salto, la cobertura de CQR en la segunda mitad fue 0,481, próxima al cálculo 0,478. ACI y ACI12 tuvieron respectivamente un 0,725\,\% y un 2,300\,\% de intervalos infinitos en el bloque completo. En el cambio gradual fueron 0,200\,\% y 0,650\,\%. No hubo vacíos. Mejorar cobertura puede así destruir la utilidad de la anchura media. En la normal, el error estándar de Monte Carlo de la cobertura de CQR, calculado como desviación típica entre réplicas dividida por $\sqrt{12}$, fue 0,0043. Doce réplicas apenas permiten distinguir diferencias pequeñas y no prueban una garantía.

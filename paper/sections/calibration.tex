@@ -1,0 +1,74 @@
+\section{Calibrar por rangos}\label{sec:rank}
+La proposición~\ref{pr:pin} habla del riesgo poblacional. Para protegernos frente al error de estimación, separamos los datos de ajuste de otros $n$ pares de calibración. Con el predictor de mediana $\widehat m$ ya fijo calculamos $R_i=|T_i-\widehat m(X_i)|$. El método conforme dividido elige
+\begin{equation}\label{eq:k}
+ k=\lceil(n+1)(1-\alpha)\rceil,\qquad
+ q=\begin{cases}R_{(k)}&k\le n,\\+\infty&k=n+1,\end{cases}
+\end{equation}
+donde $R_{(k)}$ es el dato que ocupa la posición $k$ en orden creciente, contando desde uno y sin interpolación. El intervalo es $[\widehat m(x)-q,\widehat m(x)+q]$. La condición de acierto es $R_{n+1}\le q$.
+
+\begin{prop}[Cobertura marginal]\label{pr:rank}
+Condicionados los datos de ajuste, supongamos que los $n$ pares de calibración y el nuevo son intercambiables y que les aplicamos la misma función de puntuación. Entonces $\Prb(R_{n+1}\le q)\ge1-\alpha$. Sin empates la probabilidad es $k/(n+1)$.
+\end{prop}
+\begin{proof}
+Intercambiabilidad significa que permutar los índices no altera la ley conjunta. La independencia con igual ley basta, pero por ejemplo repetir una misma variable aleatoria en todas las posiciones también da simetría. Aplicar una función fija a cada par conserva esa propiedad.
+
+Sin empates, en cada rango hay un solo índice. Para un rango dado todos los índices tienen la misma probabilidad de ocuparlo, y la suma vale uno. Por tanto el rango del nuevo es uniforme sobre los $n+1$ puestos. Si su rango es a lo sumo $k$, al retirarlo el dato que ocupa el puesto $k$ de calibración queda por encima. Si es mayor, ya tiene al menos $k$ valores menores. Para $k=n+1$ el acierto es seguro. En consecuencia,
+\[
+ \Prb(R_{n+1}\le q)=\sum_{j=1}^k\frac{1}{n+1}
+ =\frac{k}{n+1}\ge1-\alpha.
+\]
+Con empates adjuntamos a cada valor un uniforme independiente y ordenamos lexicográficamente. La misma prueba vale para esos pares. Acertar con el desempate implica acertar al admitir todas las igualdades de la primera coordenada. Esto prueba la cota conservadora.
+\end{proof}
+La probabilidad promedia sobre calibración y viaje nuevo. Fijada una calibración concreta, su cuantil puede ser demasiado pequeño. Para $n=9$ y $\alpha=0{,}2$, ordenar $4,2,1,6,2,9,1,3,2$ da $1,1,2,2,2,3,4,6,9$. El octavo valor es 6 minutos (figura~\ref{fig:rango}). Con solo tres datos $k=4$ obliga a devolver el conjunto completo.
+\graf{1}{rango}{Ejemplos ilustrativos. A la izquierda, rango 8 de nueve puntuaciones para el 80\,\%. A la derecha, dos posibles correcciones de la misma banda. Las cruces señalan duraciones de 10 y 17 minutos.}
+
+\section{Regresión cuantílica conformalizada y grupos}
+Sean $\ell(x),h(x)$ las estimaciones ordenadas de los cuantiles $\alpha/2$ y $1-\alpha/2$. En CQR \cite{cqr} se puntúa el peor incumplimiento firmado, $E(x,t)=\max\{\ell(x)-t,t-h(x)\}$. Sustituimos $R_i$ por $E_i$ en \eqref{eq:k}. Para cualquier umbral real,
+\begin{align*}
+ E(x,t)\le q
+ &\iff \ell(x)-t\le q\ \text{y}\ t-h(x)\le q\\
+ &\iff \ell(x)-q\le t\le h(x)+q .
+\end{align*}
+La proposición~\ref{pr:rank} se aplica sin exigir que el modelo acierte los cuantiles. Para $[8,14]$, observar 10 da $\max(-2,-4)=-2$ y observar 17 da $\max(-9,3)=3$. Si el cuantil de calibración fuera $-2$, el intervalo se encogería a $[10,12]$. Si fuera $-4$, la condición $12\le t\le10$ sería imposible. Conservamos el vacío. Intersectar con $[0,\infty)$ en taxis no cambia el suceso de acierto porque $T\ge0$. Sustituir $q$ por $\max(0,q)$ daría un superconjunto y ocultaría parte de la contracción.
+
+Para una partición prefijada $G=G(X)$, la probabilidad total da
+\[
+ \Prb(T\in C)=\sum_g\Prb(G=g)\Prb(T\in C\mid G=g).
+\]
+El ejemplo de las dos uniformes arroja $(1+0{,}6)/2=0{,}8$. Si condicionamos en los indicadores de grupo y el grupo del nuevo dato, y hay intercambiabilidad dentro de él, las permutaciones internas mantienen la ley. Repetir la prueba de rangos solo en ese grupo, con su propio $n_g$, protege su cobertura marginal \cite{ab}. Cuesta resolución, pues cada rango pesa $1/(n_g+1)$, y puede exigir anchura infinita. No cubre necesariamente cada ruta. Para predictores no atómicos y leyes sin restricciones, exigir validez condicional exacta para toda distribución fuerza en general longitud esperada infinita en casi todo punto no atómico \cite{limits}. Esa obstrucción no impide trabajar con una partición finita.
+
+\section{Tiempo, deriva y etiquetas pendientes}
+Puede cambiar la frecuencia de rutas $P_X$ sin cambiar la ley de $T$ dado $X$, o cambiar esta última con rutas idénticas. También puede haber dependencia entre viajes cercanos sin cambio de sus marginales. Ninguna de estas descripciones por sí sola justifica intercambiabilidad.
+
+Sea $\Phi$ la distribución normal estándar y $z=\Phi^{-1}(0{,}9)$. Si se pasa de $T=\mu+\sigma Z$ a $T=\mu+2\sigma Z$, con $Z$ normal estándar, mantener $[\mu-z\sigma,\mu+z\sigma]$ equivale a exigir $|Z|\le z/2$. Por simetría la cobertura cae de $0{,}8$ a $2\Phi(z/2)-1\simeq0{,}478$. Es un control matemático de escala en la recta real.
+
+\subsection{El reloj del pronóstico}
+Llamemos $s_i$ y $d_i$ a salida y llegada. Nuestra información en $t$ es la $\sigma$-álgebra generada por el ajuste, los predictores ya conocidos al salir hasta $t$, las predicciones previas y las finalizaciones con $d_i<t$ y sus etiquetas. Crece con $t$ y forma una filtración. La predicción ha de ser medible respecto de ella. La cola de eventos del simulador conoce los tiempos para poder avanzar su reloj, pero el calibrador solo recibe los eventos vencidos. En la figura~\ref{fig:reloj}, a las 08:12 se conoce B, aunque A salió antes. A las 08:10 todavía no entra B por la desigualdad estricta.
+\graf{1}{reloj}{Ilustración. Los tramos indican salidas y llegadas de dos viajes solapados. El panel derecho compara distribuciones empíricas de puntuaciones con peso local 0,5 y nivel 0,8.}
+
+\subsection{Un controlador y su identidad contable}
+En la inferencia conforme adaptativa (ACI) \cite{aci}, denotemos por $a_j$ la tasa de fallo usada en la predicción $j$, por $e_j$ el indicador de fallo y por $\gamma>0$ el paso. Con respuesta inmediata partimos de $a_1=\alpha$. Un fallo reduce $a_j$ y amplía la banda siguiente. De la actualización,
+\begin{align*}
+ a_{j+1}-a_j&=\gamma(\alpha-e_j),\\
+ a_{m+1}-a_1&=\gamma m\alpha-\gamma\sum_{j=1}^m e_j,\\
+ \frac1m\sum_{j=1}^m e_j&=\alpha+\frac{a_1-a_{m+1}}{\gamma m}.
+\end{align*}
+La segunda línea cancela términos consecutivos y la tercera divide por $\gamma m$. Si para $a_j\le0$ devolvemos todo y para $a_j\ge1$ devolvemos vacío, desde fuera solo podemos movernos hacia el interior. Desde dentro cada salto mide a lo sumo $\gamma$, luego por inducción $-\gamma\le a_j\le1+\gamma$. El término final tiende a cero para paso fijo. Esto controla la media a largo plazo y permite intervalos inútiles. Si se proyecta la actualización sumando una corrección $b_j$, aparece además $\sum b_j/(\gamma m)$. No proyectamos. Con retraso procesamos el error de la banda emitida en el orden de llegada. El conjunto de errores recibidos puede diferir del de predicciones emitidas, por lo que no invocamos la conclusión inmediata.
+
+\section{Mezclar distribuciones recientes}\label{sec:mix}
+En una ventana de $W$ días, retenemos las puntuaciones cuya llegada pertenece a $[t-W,t)$. Para $n$ llegadas, $\widehat F_0(v)=n^{-1}\sum_i\ind_{\{E_i\le v\}}$. La análoga $\widehat F_g$ se restringe a las $n_g$ llegadas del grupo. Estudiamos como hipótesis experimental
+\[
+ w_g=\frac{n_g}{n_g+\kappa},\qquad
+ \widehat F_* = w_g\widehat F_g+(1-w_g)\widehat F_0,\quad\kappa>0.
+\]
+Con grupo ausente usamos solo la global y con ventana vacía devolvemos todo. Para esta mezcla invertimos a nivel $p=1-\alpha$ sin interpolar ni añadir una observación ficticia. Las referencias global y de grupo por separado usan \eqref{eq:k}, detalle que también puede afectar a la comparación.
+
+\begin{prop}
+La mezcla es una función de distribución y su cuantil de nivel $p$ queda entre los cuantiles de ambas componentes a ese nivel.
+\end{prop}
+\begin{proof}
+Los pesos no negativos suman uno, así que preservan monotonía, continuidad por la derecha y límites cero y uno. Sean $a\le b$ los dos cuantiles reordenados. Debajo de $a$ ambas funciones valen menos que $p$ y su media ponderada también. En $b$ ambas alcanzan al menos $p$. Aplicar \eqref{eq:q} sitúa el primer cruce en $[a,b]$.
+\end{proof}
+Con la muestra global $1,2,3,4,5,8$, el grupo $5,8$ y $\kappa=2$, el peso es $2/4$. En 5 la mezcla de la figura~\ref{fig:reloj} vale $(5/6+1/2)/2=2/3$. En 8 salta a uno. El cuantil del 80\,\% es 8, mientras que promediar cuantiles daría $(5+8)/2=6{,}5$. Para implementar el cruce, si $c_g,c_0$ son los conteos hasta $v$, multiplicar por $n(n_g+\kappa)$ da el criterio $n c_g+\kappa c_0\ge p n(n_g+\kappa)$. Se busca el primer valor que lo satisface.
+
+Con $n_g>0$, al tender $\kappa$ a cero el peso local tiende a uno y al crecer sin límite tiende a cero. Esto describe las distribuciones, con posibles saltos de cuantil. Tomar información de otros grupos puede estabilizar un grupo pequeño y a la vez introducir sesgo si difieren sus colas. La global incluye al grupo, de modo que no son muestras independientes. Ni la mezcla ni la selección temporal proporcionan la simetría de rangos de la proposición~\ref{pr:rank}.

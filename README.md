@@ -11,6 +11,8 @@ Fuente: [NYC Taxi & Limousine Commission, Trip Record Data](https://www.nyc.gov/
 ## Estado
 El [manuscrito en desarrollo](paper/main.pdf) desarrolla los intervalos de longitud mínima y la pérdida cuantílica. La [configuración inicial](configs/initial.yaml) define las particiones propuestas. El análisis descriptivo cubre enero a marzo. [Manifiesto de enero](results/data1.json) y [resúmenes por hora](results/hours.csv).
 
+En las [simulaciones](results/synthetic.csv), duplicar la desviación típica reduce la cobertura de CQR al 48,1 % tras el salto. La adaptación puede producir anchuras infinitas.
+
 ## Reproducción
 
 Con Python 3.12 en un entorno virtual activo, desde el directorio del repositorio, ejecute
@@ -19,6 +21,8 @@ Con Python 3.12 en un entorno virtual activo, desde el directorio del repositori
 python -m pip install -e .
 python -m taxi smoke
 python -m taxi.theory
+python -m taxi.diagrams
+python -m taxi.sim
 python -m taxi.data 1
 python -m taxi.data 2
 python -m taxi.data 3
