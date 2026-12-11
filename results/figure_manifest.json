@@ -1,0 +1,23 @@
+{
+  "exp": {
+    "command": "python -m taxi.theory",
+    "nominal": 0.8,
+    "pdf_sha256": "8282460ed955d5bedb608a81ac2db195248b099e6225cd43d5a8a7479c7c0959",
+    "seed": 2026,
+    "source": "Exp(0.1)"
+  },
+  "ley": {
+    "command": "python -m taxi.theory",
+    "nominal": 0.8,
+    "pdf_sha256": "2a0495bcd213294d762022c3dc34492f0097dba97269c75994eba9c1cc853d11",
+    "seed": 2026,
+    "source": "Exp(0.1)"
+  },
+  "modos": {
+    "command": "python -m taxi.theory",
+    "nominal": 0.8,
+    "pdf_sha256": "a3e1284f10dea34ec579805f7e9ef220ebb1f6adef49d1598dac0ecb2f338855",
+    "seed": 2026,
+    "source": "0.5 N(5,1) + 0.5 N(15,1), pérdida cuantílica"
+  }
+}

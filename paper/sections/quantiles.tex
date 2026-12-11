@@ -1,0 +1,84 @@
+\section{Del dato a una ley de probabilidad}
+Un resultado $\omega$ del espacio de probabilidad $(\Omega,\mathcal F,\Prb)$ describe un viaje. Los sucesos medibles pertenecen a $\mathcal F$ y $\Prb$ les asigna probabilidades. Observamos al salir $X=(O,D,H,S)$, con zonas de origen y destino, hora con minuto y día de semana. La variable $T\ge0$ mide minutos entre encendido y apagado del taxímetro. Ambas variables son funciones medibles de $\omega$. Su ley conjunta asigna a $A\times B$ la probabilidad $\Prb(X\in A,T\in B)$.
+
+Una ley condicional regular $K(x,B)$ es una probabilidad en $B$ para cada $x$, medible en $x$ para cada conjunto boreliano $B$, que satisface
+\[
+ \Prb(X\in A,T\in B)=\int_A K(x,B)\,dP_X(x),
+\]
+donde $P_X$ es la ley de $X$. Aquí los predictores toman un número finito de valores. Para cada valor con masa positiva basta dividir $\Prb(X=x,T\in B)$ por $\Prb(X=x)$ y sumar sobre $A$ para comprobar la identidad. Los valores con masa cero quedan indeterminados. Esto importa cuando una combinación de zonas jamás aparece en el entrenamiento.
+
+Fijado $x$, escribimos $F_x(t)=K(x,(-\infty,t])$. Si hay densidad $f_x$, la integral de $f_x$ hasta $t$ da $F_x(t)$. La media condicional es $\int t\,K(x,dt)$ cuando es finita. Una duración física continua puede registrarse en segundos enteros, con saltos en la función de distribución. También cabe una mezcla de una masa puntual y una parte continua. En todos los casos, para $0<u<1$, definimos
+\begin{equation}\label{eq:q}
+ Q_x(u)=\inf\{t:F_x(t)\ge u\}.
+\end{equation}
+Por monotonía y continuidad por la derecha, $F_x(Q_x(u)-)\le u\le F_x(Q_x(u))$. El signo menos denota límite por la izquierda. En los extremos usaremos los límites de $Q_x$ desde dentro de $(0,1)$, que pueden ser infinitos.
+
+\graf{1}{ley}{Ilustración poblacional. Para una exponencial de media diez minutos, las líneas delimitan los cuantiles 0,1 y 0,9. El área sombreada a la izquierda es la diferencia de alturas a la derecha, 0,8.}
+La figura~\ref{fig:ley} permite visualizar la incertidumbre de un viaje nuevo aun con la ley conocida. En cambio, un intervalo de confianza para la media es un procedimiento que, al repetir el muestreo, contiene el parámetro fijo con cierta frecuencia. Por ejemplo, con varianza finita $\sigma^2$ e independencia, la varianza de la media de $n$ viajes de igual ley es $n\sigma^2/n^2$. La de otro viaje sigue siendo $\sigma^2$.
+
+\section{¿Dónde colocar los minutos de margen?}
+\subsection{Dos problemas de optimización}
+Sea $C(x)=[L(x),U(x)]$ un intervalo medible, de anchura $|C|=U-L$ y masa $c(x)=F_x(U)-F_x(L-)$. Para una tasa de fallos $\alpha\in(0,1)$ escribimos $p=1-\alpha$. Podemos minimizar $\E|C(X)|$ sujeto a $\E c(X)\ge p$, o minimizar $|C(x)|$ sujeto a $c(x)\ge p$ en casi todo $x$. Integrar la segunda restricción da la primera. El recíproco falla incluso en la solución óptima.
+
+Pensemos en dos grupos equiprobables con leyes uniformes sobre $[0,10]$ y $[0,50]$. Cubrir una fracción $c$ cuesta como mínimo $10c$ y $50c$ minutos respectivamente, pues la masa es longitud dentro del soporte dividida por longitud total. Con $p=0{,}8$ la solución condicional cuesta $(8+40)/2=24$ minutos. Para la marginal se requiere $c_1+c_2\ge1{,}6$. Sustituir $c_2\ge1{,}6-c_1$ en el coste da una cota $40-20c_1$, mínima cuando $c_1=1$. Se alcanza con $c_2=0{,}6$ y cuesta 20 minutos. Ahorrar cuatro minutos de media ha concentrado todos los fallos en el segundo grupo.
+
+\subsection{Una variable libre y dos derivaciones}
+Omitimos $x$. Supongamos soporte intervalo, $F$ continua y estrictamente creciente en su interior. Podemos recortar un extremo de cualquier intervalo con exceso de masa por continuidad. Reducidos al soporte, los intervalos de masa exacta tienen $F(a)=u$ y $F(b)=u+p$. Al invertir,
+\begin{equation}\label{eq:width}
+ [a,b]=[Q(u),Q(u+p)],\qquad w(u)=Q(u+p)-Q(u),\qquad 0\le u\le\alpha.
+\end{equation}
+En el interior $w$ es continua. Sus límites en los extremos existen en sentido extendido porque allí solo uno de los dos cuantiles podría divergir. La extensión es semicontinua inferiormente en un compacto, luego alcanza un mínimo finito pues el valor central es finito.
+
+\begin{prop}\label{pr:density}
+Si el mínimo es interior y la densidad es continua y positiva cerca de ambos extremos, entonces $f(a)=f(b)$.
+\end{prop}
+\begin{proof}
+Por el teorema de la función inversa, $Q$ es derivable cerca de ambos niveles. Aplicamos la regla de la cadena a $F(Q(v))=v$ y luego a \eqref{eq:width}.
+\begin{align*}
+ f(Q(v))Q'(v)&=1, & Q'(v)&=1/f(Q(v)),\\
+ w'(u)&=Q'(u+p)-Q'(u), & 0&=1/f(b)-1/f(a).
+\end{align*}
+Multiplicar por $f(a)f(b)>0$ da la igualdad. Alternativamente, minimizamos $b-a$ con la restricción $F(b)-F(a)-p=0$. Su gradiente $(-f(a),f(b))$ es no nulo. Con multiplicador $\eta$, la función $b-a-\eta[F(b)-F(a)-p]$ tiene derivadas $-1+\eta f(a)$ y $1-\eta f(b)$. Anularlas da $\eta f(a)=\eta f(b)=1$.
+\end{proof}
+En una densidad estrictamente creciente hasta una moda y estrictamente decreciente después, mover ambos extremos a la derecha reduce $w$ si ambos están en la rama creciente y lo aumenta en la decreciente. Si encierran la moda, $f(a)$ crece y $f(b)$ decrece, por lo que un cruce cambia el signo de $w'$ de negativo a positivo. Hay que comparar también las fronteras. Con varias modas pueden aparecer varios puntos estacionarios. Con átomos puede faltar una masa exacta. Por ejemplo, si $\Prb(T=5)=0{,}9$, el intervalo $[5,5]$ ya cubre al menos el 80\,\%.
+
+\subsection{Un óptimo en la frontera}
+Para $T$ exponencial de tasa $\lambda>0$ en minutos inversos, integrar $\lambda e^{-\lambda t}$ desde cero da $F(t)=1-e^{-\lambda t}$. Despejamos $e^{-\lambda t}=1-u$ y tomamos logaritmos. Así,
+\begin{align*}
+ Q(u)&=-\log(1-u)/\lambda,\\
+ w(u)&=\lambda^{-1}\log\frac{1-u}{\alpha-u},&
+ w'(u)&=\lambda^{-1}\left(\frac1{\alpha-u}-\frac1{1-u}\right)>0.
+\end{align*}
+La última desigualdad usa $0\le u<\alpha<1$. El mínimo es $[0,-\log(\alpha)/\lambda]$. El central reparte los fallos por igual y mide $\lambda^{-1}\log((1-\alpha/2)/(\alpha/2))$. En la figura~\ref{fig:exp} son $10\log 5\simeq16{,}09$ y $10\log9\simeq21{,}97$ minutos. Trasladar masa hacia la cola derecha sale caro porque allí cada minuto contiene poca probabilidad.
+\graf{1}{exp}{Ley exponencial de tasa 0,1 por minuto. Los segmentos bajo la densidad cubren ambos el 80\,\%. A la derecha, la anchura crece sin cota al acercarse la masa descartada por la izquierda a 0,2.}
+
+\subsection{Cuando se permiten huecos}
+Para conjuntos medibles de longitud de Lebesgue finita y densidades condicionales, penalicemos la falta de cobertura con un precio común $\eta>0$. Por integración de cada término,
+\[
+ \E[|C(X)|-\eta c(X)]=\E\int_{C(X)}(1-\eta f_X(t))\,dt,
+\]
+donde $f_X(t)$ denota aquí $f_x(t)$ evaluada en el $X$ aleatorio. Conviene incluir cada punto de densidad mayor que $1/\eta$ y excluir los de densidad menor. La igualdad permite elegir. Si la regla alcanza exactamente $p$ en promedio, para cualquier alternativa factible $B$ la desigualdad de costes penalizados da $\E|B|-\E|C|\ge\eta(\E c_B-p)\ge0$. Esta deducción explica la relación con regiones de alta densidad \cite{hdr}. El umbral común puede dar masas distintas por grupo y dejar huecos, como en la figura~\ref{fig:modos}. Obligar a unir las dos islas añade longitud de muy poca utilidad.
+
+\section{Aprender cuantiles a partir de errores}
+Con nivel $\tau\in(0,1)$ y residuo $r=T-a$, la pérdida de regresión cuantílica \cite{kb} en minutos es
+\[
+ \rho_\tau(r)=r(\tau-\ind_{\{r<0\}})=
+ \begin{cases}\tau r&r\ge0,\\(1-\tau)(-r)&r<0.\end{cases}
+\]
+Para $\tau=0{,}9$, quedarse corto en tres minutos cuesta $2{,}7$ y pasarse en tres cuesta $0{,}3$. Las pendientes en la figura~\ref{fig:modos} muestran por qué aumentar $\tau$ favorece predicciones altas.
+\graf{1}{modos}{Ilustración matemática. A la izquierda, mezcla equiprobable de normales de medias 5 y 15 y desviación típica 1 minuto. El sombreado aproxima una región de alta densidad del 80\,\% y el segmento, el intervalo central de igual masa. A la derecha, tres pérdidas según el error firmado.}
+
+\begin{prop}\label{pr:pin}
+Si $\E[|T|\mid X=x]<\infty$, los minimizadores del riesgo $R(a)=\E[\rho_\tau(T-a)\mid X=x]$ son exactamente los $a$ que cumplen $F_x(a-)\le\tau\le F_x(a)$.
+\end{prop}
+\begin{proof}
+Para $T$ fijo, la pérdida es el máximo de dos funciones afines de $a$, luego es convexa y también lo es su esperanza. Su pendiente en $a$ vale $-\tau$ para $a<T$ y $1-\tau$ para $a>T$. En la igualdad se usa la primera pendiente al derivar por la izquierda y la segunda por la derecha. Como los cocientes incrementales están acotados por uno en valor absoluto, la convergencia dominada permite promediar cada derivada lateral.
+\begin{align*}
+ R'_-(a)&=(1-\tau)\Prb(T<a\mid x)-\tau\Prb(T\ge a\mid x)=F_x(a-)-\tau,\\
+ R'_+(a)&=(1-\tau)\Prb(T\le a\mid x)-\tau\Prb(T>a\mid x)=F_x(a)-\tau.
+\end{align*}
+Por convexidad hay mínimo cuando el intervalo de pendientes de soporte $[R'_-,R'_+]$ contiene al cero. En continuidad ambas coinciden con $F_x(a)-\tau$.
+\end{proof}
+Con $\tau=1/2$ el riesgo es la mitad del error absoluto medio, que minimiza una mediana. Con segundo momento finito, expandir $(T-\mu+\mu-a)^2$ para $\mu=\E[T\mid x]$ anula en promedio el término cruzado y deja $\operatorname{Var}(T\mid x)+(\mu-a)^2$. El error cuadrático elige por tanto la media.
+
+Un árbol divide el espacio de predictores mediante preguntas sucesivas y asigna una constante a cada hoja. En una hoja aislada la proposición~\ref{pr:pin} aplicada a la distribución empírica elige un cuantil muestral. En la potenciación de árboles (\emph{boosting}) se suman correcciones pequeñas. Fuera de empates, el negativo de la pendiente respecto al pronóstico es $\tau-\ind_{\{T<a\}}$, lo que orienta la siguiente partición. Profundidad, regularización y muestra limitada separan el ajuste del cuantil poblacional. Si dos modelos independientes invierten los extremos, tomamos su mínimo y máximo antes de calibrar.
