@@ -1,0 +1,20 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noquoting]{babel}
+\usepackage{lmodern,mathtools,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{azul}{HTML}{105574}
+\usepackage[colorlinks,allcolors=azul,pdftitle={Intervalos de predicción para trayectos en Nueva York}]{hyperref}
+\newtheorem{prop}{Proposición}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\graf}[3]{\begin{figure}[htbp]\centering
+\includegraphics[width=#1\linewidth]{figures/#2.pdf}
+\caption{#3}\label{fig:#2}\end{figure}}
+\title{\textcolor{azul}{¿Cuánto durará el viaje?}\\[5pt]\large Intervalos de predicción bajo cambios de distribución\\en los taxis amarillos de Nueva York}
+\author{}\date{}
+\begin{document}
+\maketitle
+\input{sections/intro}
+\end{document}
