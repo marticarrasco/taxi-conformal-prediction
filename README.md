@@ -13,6 +13,8 @@ El [manuscrito en desarrollo](paper/main.pdf) desarrolla los intervalos de longi
 
 En las [simulaciones](results/synthetic.csv), duplicar la desviación típica reduce la cobertura de CQR al 48,1 % tras el salto. La adaptación puede producir anchuras infinitas.
 
+La [validación de marzo](results/validation.csv) determina la [configuración congelada](configs/frozen.json). La mezcla usa un día de llegadas y un peso de referencia de 1000 observaciones.
+
 ## Reproducción
 
 Con Python 3.12 en un entorno virtual activo, desde el directorio del repositorio, ejecute
@@ -27,6 +29,7 @@ python -m taxi.data 1
 python -m taxi.data 2
 python -m taxi.data 3
 python -m taxi.eda
+python -m taxi.fit
 python -m pytest -q
 latexmk -cd -pdf paper/main.tex
 ```

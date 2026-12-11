@@ -1,0 +1,42 @@
+\section{Protocolo de comparación}\label{sec:protocol}
+\subsection{Reglas comunes}
+El ajuste utiliza los 98\,991 viajes de enero y febrero terminados antes de marzo. Las únicas entradas son zona de origen, zona de destino, hora entera, minuto y día de semana. Las zonas se tratan como categorías. El grupo primario es uno de tres. En días de lunes a viernes distinguimos hora punta, $[7,10)\cup[16,19)$, y resto. El fin de semana forma el tercer grupo. No se descuentan festivos. El análisis secundario usa franjas de tres horas, distritos de origen y destino, y distingue pares de zonas con al menos cien observaciones de ajuste. Para el peor grupo exigimos 200 observaciones de evaluación y conservamos los tamaños pequeños en los ficheros.
+
+\begin{description}
+\item[B0.] Cuantiles históricos por par de zonas y franja de tres horas. Si falta soporte probamos sucesivamente par de zonas, origen, franja y muestra completa. En celdas usamos la posición superior entre las que rodean el índice $(n-1)\tau$ contado desde cero. El último recurso global interpola.
+\item[B1.] Cinco modelos LightGBM, uno por nivel de la lista $0{,}05$, $0{,}10$, $0{,}50$, $0{,}90$, $0{,}95$. Cada ajuste suma 110 árboles de hasta 31 hojas, con paso 0,08 y mínimo configurado de 50 datos por hoja. B1 devuelve directamente los extremos ordenados.
+\item[M1 a M3.] Corrección simétrica sobre la mediana, CQR global y CQR por grupo, respectivamente. Sus umbrales permanecen fijos durante la evaluación.
+\item[M4 a M6.] CQR reciente global, reciente por grupo y mezcla de la sección~\ref{sec:mix}, con predictores idénticos y ventana común. M5 conserva el rango infinito cuando falta grupo.
+\item[M7.] ACI con retraso real de los viajes de la muestra. Cambia el nivel al recibir cada etiqueta y conserva la lista global de puntuaciones iniciales para invertirla.
+\end{description}
+La ventana recoge las llegadas muestrales de las últimas $24W$ horas de reloj civil. No presupone acceso al flujo completo de la ciudad. El ensayo usa una muestra de tamaño fijo de cada fichero mensual y por ello es una reproducción histórica, no un muestreador desplegable en tiempo real.
+
+\subsection{Qué medimos y qué optimizamos}\label{sec:metrics}
+En $N$ viajes, con acierto $H_i=\ind_{\{L_i\le T_i\le U_i\}}$, estimamos la cobertura mediante $\widehat c=N^{-1}\sum H_i$ y su desviación mediante $|\widehat c-p|$. La anchura media es $N^{-1}\sum (U_i-L_i)_+$, donde $v_+=\max(v,0)$. Incluimos mediana y percentil 90 para ver la cola. Las frecuencias de fallos por debajo y por encima se dividen por $N$ y se cuentan solo en bandas no vacías. Un vacío falla, tiene longitud cero y se contabiliza aparte. Una banda completa cubre y mide infinito. Ninguna se descarta.
+
+Para una predicción puntual $a_i$, el error absoluto medio es $N^{-1}\sum|T_i-a_i|$. Para un cuantil se sustituye el valor absoluto por $\rho_\tau$. Una medida conjunta de los extremos finitos ordenados es la puntuación de intervalo \cite{score}, en minutos,
+\begin{equation}\label{eq:is}
+ \mathrm{IS}_\alpha=(U-L)+\frac{2}{\alpha}\big[(L-T)_++(T-U)_+\big].
+\end{equation}
+Si $T$ está dentro, solo cuesta la anchura. Si sale dos minutos por encima al 80\,\%, se añaden veinte minutos. Para ver por qué apunta al intervalo central, escribimos $\rho_v(r)=vr+(-r)_+$. Con $v=\alpha/2$,
+\begin{align*}
+ \rho_v(T-L)&=v(T-L)+(L-T)_+,\\
+ \rho_{1-v}(T-U)&=v(U-T)+(T-U)_+.
+\end{align*}
+Sumar y dividir por $v$ da \eqref{eq:is}. La proposición~\ref{pr:pin} explica por qué minimizar la esperanza elige cuantiles centrales, objetivo distinto del intervalo más corto. Reportamos IS infinito si hay anchuras infinitas y no definido si hay vacíos.
+
+\subsection{Validación y congelación}
+Usamos las 22\,344 llegadas elegibles de marzo anteriores al día 15 para calibrar. Evaluamos 27\,094 salidas desde ese día terminadas antes de abril. Para cada familia priorizamos cobertura global de al menos 0,78 y desviación máxima $D$ respecto a 0,80 en los tres grupos de hasta 0,05. Ordenamos por $(0{,}78-\widehat c)_++(D-0{,}05)_+$, después por IS medio, anchura media e identificador. Se comparan los valores sin redondear. Esta regla describe una preferencia, sin conferirle valor de garantía.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Método & Cobertura & Anchura (min) & IS (min) & $D$\\\midrule
+\filas tables/validation.tex
+\bottomrule\end{tabular}
+\caption{Validación temporal de marzo al 80\,\%. G y L indican ventana global y local en días. En M con guion se indican días y $\kappa$. A indica el paso y B0 el soporte. El valor \texttt{inf} representa infinito.}\label{tab:val}
+\end{table}
+El cuadro~\ref{tab:val} fija un día y $\kappa=1000$ para M6, por IS de 24,1551 frente a 24,1582 con siete días y el mismo peso de referencia. La diferencia es diminuta y no establece superioridad. Aplicamos ese día también a M4 y M5. La referencia local de un día da umbral infinito en un 0,295\,\% de las salidas. El paso elegido es 0,005 y el mínimo de B0 es 20, aunque ninguno de los dos soportes cumple las tolerancias. Conservamos todo ello al 90\,\%.
+
+Antes de evaluar, fijamos como sensibilidades cambiar solo la ventana a siete días, solo $\kappa$ a 50, sustituir el grupo por franja de tres horas y alimentar la mezcla solo con los identificadores pares, también en la inicialización de su ventana. Este último contraste reduce la información reciente y mantiene el mismo ajuste y las mismas salidas evaluadas. Recalculamos las métricas sobre $1\le T\le180$ sin cambiar la secuencia de actualizaciones. Se trata de otra población.
+
+Para comparar métodos usamos las mismas fechas y viajes en cada réplica. Remuestreamos 61 días con reemplazo y repetimos mil veces. Como sensibilidad, elegimos con reemplazo inicios de bloques circulares de siete días consecutivos, concatenamos y cortamos a 61. Recalculamos cocientes de sumas, no medias de porcentajes diarios. Los percentiles 2,5 y 97,5 describen variación por composición de días, sin reentrenar ni volver a ejecutar la adaptación. Este uso de bloques se inspira en \cite{blocks}. Con dos meses, deriva, fronteras artificiales y dependencia entre bloques no garantizamos un nivel de confianza exacto.

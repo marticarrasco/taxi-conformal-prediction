@@ -75,7 +75,7 @@ def clean(x, month, zones):
     x = x.sort_values(["t", "id"]).reset_index(drop=True)
     x["y"] = (x.end-x.t).dt.total_seconds()/60
     x[["o", "d"]] = x[["o", "d"]].astype("int32")
-    x["hour"], x["minute"], x["dow"] = x.t.dt.hour, x.t.dt.minute, x.t.dt.dayofweek
+    x["hour"], x["minute"], x["dow"] = x.t.dt.hour, x.t.dt.minute, x.t.dt.day_of_week
     x["slot"] = x.hour//3
     x["g"] = np.where(x.dow >= 5, 2, np.where(x.hour.isin([7, 8, 9, 16, 17, 18]), 0, 1))
     counts.update(valid=len(x), over180=int((x.y > 180).sum()),

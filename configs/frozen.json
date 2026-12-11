@@ -1,0 +1,92 @@
+{
+  "choice": {
+    "gamma": 0.005,
+    "kappa": 1000,
+    "support": 20,
+    "window": 1
+  },
+  "inputs": {
+    "model_10": "06c53fd3b65f090ac282a2c5f37b9f0363dfdceb03c540edb5d28fc473d6d76c",
+    "model_5": "f24389eb8bff7be03f59827802cd901f064a40f5af72b33f343af43cf22ce946",
+    "model_50": "3934e0b2495c393b67d7b16c4ef833870372f00e73b8823aea8c2b985ab6d9c7",
+    "model_90": "0f38bf3b42969d34a0aea0728c80e5e2d9ded684860180e496de1d5bc77886c4",
+    "model_95": "7c913ba8b783e1e5da2d44d550f270422a5157add5e36021c3df73d3bbdc383b",
+    "month_1": "e42ad0402d522cd3c6a593e349168dafb3921a7a0d632706102615c342734ab7",
+    "month_2": "8361e1debb13ddceb4cd70077e0c5e0ff5aee47121746fa840b7cdc570417402",
+    "month_3": "2a300bb413761a38efe98d57aa60ae38f18ba7d043ec8d981cb708e3c82f2598",
+    "src/taxi/conformal.py": "288ed3dfa13c9d305021d11455d14ece39924a86d9f4a6194fa075d7b0d23f43",
+    "src/taxi/data.py": "48becc4b66a919652a2975e8f097b632b493c34ad0c1444aeb5c1f761aea2f2b",
+    "src/taxi/evaluate.py": "10617e1bd10e5fc74ef71d48268e8841e53394b71601117be34becb224b032ff",
+    "src/taxi/fit.py": "a5898a0efce174b91aa2da9542568d7d640b66ae9fc75426eafc414e9c4e43cf",
+    "src/taxi/metrics.py": "aa081b22068a2005158c2698dc12f24ec515762ad886edf45f31f50896c6d173",
+    "src/taxi/models.py": "547ec7c1d174fc7a397414a2d8139f437fb458ff353beecb4dc65324d5605863",
+    "src/taxi/online.py": "11efa526579df530adb31691c1b808bac340b941a6ccfc12b25577c59b95950c"
+  },
+  "protocol": {
+    "blocks": [
+      1,
+      7
+    ],
+    "bootstrap": 1000,
+    "calibration": 4,
+    "frequent_n": 100,
+    "grid": {
+      "gammas": [
+        0.001,
+        0.005
+      ],
+      "kappas": [
+        50,
+        1000
+      ],
+      "windows": [
+        1,
+        7
+      ]
+    },
+    "min_n": 200,
+    "model": {
+      "deterministic": true,
+      "force_col_wise": true,
+      "learning_rate": 0.08,
+      "min_data_in_leaf": 50,
+      "num_leaves": 31,
+      "num_threads": 2,
+      "objective": "quantile",
+      "seed": 2026,
+      "verbosity": -1
+    },
+    "primary": 80,
+    "sample": 50000,
+    "secondary": 90,
+    "seed": 2026,
+    "selection": "excess, interval_score, width, name",
+    "sensitivity": [
+      "other_window",
+      "other_kappa",
+      "three_hour",
+      "even_id_feedback",
+      "1_to_180_evaluation"
+    ],
+    "support": [
+      5,
+      20
+    ],
+    "test": [
+      5,
+      6
+    ],
+    "tolerance": {
+      "coverage": 0.78,
+      "max_dev": 0.05
+    },
+    "train": [
+      1,
+      2
+    ],
+    "trees": 110,
+    "tune": 3,
+    "validation_from": "2024-03-15",
+    "year": 2024
+  }
+}
