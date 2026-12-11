@@ -6,6 +6,13 @@
     "seed": 2026,
     "source": "Exp(0.1)"
   },
+  "grupos": {
+    "command": "python -m taxi.charts",
+    "nominal": 0.8,
+    "pdf_sha256": "42ec43998b585cbeb4f3110eb746123527e89545068183eecc8b53017a31f2c2",
+    "seed": 2026,
+    "source": "results/groups.csv"
+  },
   "horas": {
     "command": "python -m taxi.eda",
     "nominal": null,
@@ -19,6 +26,13 @@
     "pdf_sha256": "2a0495bcd213294d762022c3dc34492f0097dba97269c75994eba9c1cc853d11",
     "seed": 2026,
     "source": "Exp(0.1)"
+  },
+  "metodos": {
+    "command": "python -m taxi.charts",
+    "nominal": 0.8,
+    "pdf_sha256": "cc6bb16fc127258d9e10a4989759abc410907e4c75b1a94b86edeafbfe853f80",
+    "seed": 2026,
+    "source": "results/summary.csv"
   },
   "modos": {
     "command": "python -m taxi.theory",
@@ -54,5 +68,19 @@
     "pdf_sha256": "7e4257ca2c26e779860101ccd0075151d8c3e1df121572db2d3e139deee6454b",
     "seed": 2026,
     "source": "results/synthetic.csv"
+  },
+  "tiempo": {
+    "command": "python -m taxi.charts",
+    "nominal": 0.8,
+    "pdf_sha256": "9620152608e65b263cbe98035acbfac0d28c35549f07e64f1af5565265a21784",
+    "seed": 2026,
+    "source": "results/daily.csv"
+  },
+  "variantes": {
+    "command": "python -m taxi.charts",
+    "nominal": 0.8,
+    "pdf_sha256": "24326deca521e8f1ad16f37c16a744d69fe1291cd639d6e59eef383f13224cc0",
+    "seed": 2026,
+    "source": "results/summary.csv"
   }
 }

@@ -1,0 +1,64 @@
+{
+  "bootstrap": {
+    "days": 61,
+    "lengths": [
+      1,
+      7
+    ],
+    "reps": 1000
+  },
+  "command": "python -m taxi.report",
+  "evaluation": {
+    "calibration": 49470,
+    "command": "python -m taxi.evaluate",
+    "config": "8c35c950af3e163fc63b4df0857d2f2289e35e2114d8af8b8a8ebfd6eec81897",
+    "data": [
+      "23791aa06623a00f6624c50abad1f13a60460a8f2186daac411918f03f5a0004",
+      "08b2ad5701606d6baa646a30a96b1a05cc1a9f4315d3572ba10ef4c3e88c5c7e",
+      "1acb203493ac0ffa6b0e52285bfc3ca6725c1efb13486943d620d9adee64c880"
+    ],
+    "evaluation": 98971,
+    "id": "T2026",
+    "outputs": {
+      "80": "0590eb47c69469df31a6fe510343ed44c40580b8e07072319759134c9a6f8f86",
+      "90": "3d1d8d792652737a3a0a81743747354f1505cf17a2b10ce0a42ec054ad633b10"
+    },
+    "peak_mib": 392.0,
+    "python": "3.12.10",
+    "seconds": 48.784,
+    "seed": 2026,
+    "source": "66c3f798062630d40539e36ea6853a29287bfdcb857f756f8570dba5df4939f8",
+    "status": "predictions_verified",
+    "versions": {
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "scipy": "1.18.1",
+      "sortedcontainers": "2.4.0"
+    }
+  },
+  "files": {
+    "daily": "b5ca9265c613efcfc7cf7907e3ce357b8ae3a2eff6b81089acca6b15de417267",
+    "groups": "c1b11e6e838f4311a7b1a6d975b4d14c5b0c33a0884cbfc7fde4070c1ee04e69",
+    "paired": "f0450aba2c3e31c088fe5dab53eaf779c23364fcbdebea6b79bc19f6569b8f34",
+    "point": "c3d3a48922b6498a713de83fd0d78e7058e04b8651d238b46ea25e47f255efad",
+    "summary": "5b8af347105734cfd73738d053431e7132f100cd6391e7ae281ec357faf5e1b6"
+  },
+  "id": "R2026",
+  "python": "3.12.10",
+  "seconds": 1.834,
+  "seed": 2026,
+  "source": "8b97983c1b46d5fea5384e820055bd830e5c1ca8fb570ff7f8e08949244b6820",
+  "status": "verified",
+  "versions": {
+    "lightgbm": "4.7.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "scipy": "1.18.1",
+    "sortedcontainers": "2.4.0"
+  }
+}

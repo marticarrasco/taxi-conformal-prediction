@@ -1,0 +1,48 @@
+\section{Resultados en mayo y junio de 2024}\label{sec:real}
+De los 49\,481 viajes válidos de abril, 49\,470 habían terminado antes del 1 de mayo. Con ellos inicializamos la calibración. Las predicciones siguientes son las emitidas en orden de salida para los mismos 98\,971 viajes en cada nivel. Las actualizaciones continúan al pasar de mayo a junio. No se volvió a ajustar ningún árbol.
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlrrrrrr}\toprule
+Nivel (\%) & Regla & Cobertura & Peor grupo & Media & Mediana & IS & Inf. (\%)\\\midrule
+\filas tables/real.tex
+\bottomrule\end{tabular}
+\caption{Evaluación TLC sobre 98\,971 viajes por fila. Media y mediana de la anchura e IS en minutos. El peor grupo es el de menor cobertura entre los tres primarios. La última columna mide la proporción de intervalos infinitos en porcentaje. No se observaron vacíos.}\label{tab:real}
+\end{table}
+El cuadro~\ref{tab:real} muestra por qué la predicción puntual y la de intervalos requieren diagnósticos distintos. El error absoluto medio de la mediana baja de 7,22 minutos en B0 a 5,76 en B1. Para los deciles de B1, las pérdidas medias inferior y superior fueron 1,001 y 2,136 minutos. De hecho, $10(1{,}001+2{,}136)$ aproxima su IS con el redondeo indicado. No hubo cruces entre los dos extremos predichos. La cobertura de B1, 73,09\,\%, sigue lejos del objetivo principal.
+
+\subsection{Anchura a cobertura comparable}
+La figura~\ref{fig:metodos} permite leer horizontalmente cada método. M1 y M2 cubren casi la misma fracción, por debajo de la tolerancia de 0,78. M2 cuesta 1,005 minutos más de media, aunque su mediana de anchura es menor. El percentil 90 de la anchura pasa de 12,66 minutos en M1 a 22,08 en M2. La banda cuantílica dedica más minutos a algunos viajes difíciles. Su IS baja 5,53 minutos y su peor grupo gana unos tres puntos porcentuales.
+\graf{1}{metodos}{Mayo y junio, 98\,971 viajes TLC, nivel 80\,\%. Los círculos cumplen las dos tolerancias de cobertura y las cruces incumplen al menos una. El símbolo infinito se coloca al margen, fuera de la escala numérica. En IS y anchura se prefieren valores menores.}
+
+Entre M4, M5, M6 y M7, que pasan los dos filtros al 80\,\%, M6 tiene la menor anchura media. M4 gana 0,22 puntos de cobertura a cambio de unos 3,5 segundos de anchura. M7 queda más cerca del objetivo y tiene menor IS, con 14,71 minutos de anchura. M5 presenta intervalos infinitos en el 0,378\,\% de las salidas. Un grupo puede desaparecer de la ventana de un día, por ejemplo al volver a un lunes tras el fin de semana. Ese coste no aparece en su mediana. En el plano que minimiza anchura y distancia global al objetivo, M6, M4 y M7 forman el frente no dominado entre los factibles. M5 queda dominado por M6.
+
+Al 90\,\%, M2 sí resulta algo más estrecho que M1 y cubre algo más. M4 y M6 se acercan al objetivo con anchuras medias finitas. M7 alcanza una cobertura de 89,99\,\%, pero el 0,789\,\% de bandas completas vuelve infinita la media. La cobertura sola podría inducir a elegir una regla inadecuada.
+
+\subsection{Días, grupos y colas}
+\graf{1}{tiempo}{TLC, 98\,971 viajes. Cobertura al 80\,\% y anchura de las predicciones de los siete días terminados en la fecha del eje, ponderadas por viajes. La línea vertical señala el 1 de junio. El suavizado gráfico no es la ventana de calibración.}
+En la figura~\ref{fig:tiempo}, la cobertura semanal de M2 cae en mayo, se recupera y llega a superar el 80\,\% en junio. M6 y M7 varían la anchura más intensamente. Como diagnóstico del extremo diario, el 15 de mayo registró el mínimo de cobertura de M2, un 67,46\,\% en 1\,859 viajes. Ese día M6 cubrió el 79,83\,\% con 17,96 minutos frente a los 14,00 de M2. El día se identifica por su mínimo observado, por lo que su diferencia no estima el efecto de una fecha elegida de antemano.
+
+\graf{1}{grupos}{Tres grupos primarios de TLC en mayo y junio, nivel 80\,\%. Las barras horizontales de cobertura muestran los percentiles 2,5 y 97,5 de mil remuestreos por días. La anchura se lee en el panel derecho.}
+La figura~\ref{fig:grupos} muestra dónde resulta más costosa la banda simétrica. En punta, M1 cubre el 73,16\,\% y M6 el 79,48\,\%, pero sus anchuras pasan de 12,63 a 15,99 minutos. Incluso cuando los tres grupos de M6 se acercan al objetivo, la cobertura entre las 15 y las 18 es del 75,86\,\% ($n=19\,051$), frente al 85,14\,\% entre las 03 y las 06 ($n=1\,965$). En las rutas frecuentes alcanza 83,78\,\% ($n=27\,403$) y en el resto 78,14\,\% ($n=71\,568$). Una partición gruesa puede ocultar estos contrastes.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrr}\toprule
+Diferencia & Magnitud & Estimación & Días & Siete días\\\midrule
+\filas tables/pairs.tex
+\bottomrule\end{tabular}
+\caption{Primer método menos segundo, nivel 80\,\%, mismos 98\,971 viajes. Diferencias de cobertura como fracción, de anchura e IS en minutos. Rangos centrales del 95\,\% de mil réplicas por columna. Ante la media infinita de M5, solo se remuestrea su diferencia de cobertura.}\label{tab:pairs}
+\end{table}
+El cuadro~\ref{tab:pairs} separa diferencias pequeñas de diferencias inestables al cambiar la composición temporal. La diferencia de IS entre M6 y M4 cambia de signo entre réplicas. Frente a M2 el incremento medio de cobertura de M6 es de 2,84 puntos, a costa de 0,88 minutos. Al agrupar por semanas aumenta el rango de ambas diferencias. No se ha corregido por comparar múltiples métodos.
+
+\subsection{Sensibilidades prefijadas}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrrrr}\toprule
+Periodo & Regla & $N$ & Cobertura & Media (min) & IS (min) & $D$\\\midrule
+\filas tables/sens.tex
+\bottomrule\end{tabular}
+\caption{TLC al 80\,\%. Variación mensual y restricción por duración. En las últimas filas se modifica un componente de M6 cada vez. $D$ es la mayor desviación absoluta entre grupos primarios.}\label{tab:sens}
+\end{table}
+En el cuadro~\ref{tab:sens}, Walt cambia la ventana a siete días, Kalt reduce $\kappa$ a 50, Slot agrupa por franjas de tres horas y Half reduce el flujo de etiquetas por paridad. La figura~\ref{fig:variantes} amplía la zona de diferencias pequeñas. Ninguna variante sustituye al método fijado. El cambio de población a 1--180 minutos reduce el IS de M6 de 31,05 a 24,70, aun con anchuras medias muy próximas. La penalización por la distancia al intervalo explica su sensibilidad a las colas.
+\graf{1}{variantes}{A la izquierda, ampliación de las variantes de M6 al 80\,\%. A la derecha, proporción de duraciones inferiores y superiores a los límites. Mismos 98\,971 viajes TLC. La longitud de cada barra suma ambos tipos de fallo.}
+En M6, un 5,07\,\% de todos los viajes cae por debajo y un 15,22\,\% por encima. M1 falla por arriba en un 20,19\,\%. Una corrección común de ambos extremos regula el acierto total y no equilibra necesariamente las colas. Para quien teme perder una conexión, la segunda frecuencia tiene una importancia específica.
