@@ -1,0 +1,68 @@
+\appendix
+\section{Balance con viajes pendientes}\label{sec:delay}
+La siguiente deducción describe el controlador implementado. Es un análisis posterior del algoritmo y no se empleó para elegir parámetros. Distinguimos el índice de emisión del índice de recepción. Supongamos que cada viaje genera una sola etiqueta, el error corresponde a la banda original, el paso es constante, no hay proyección ni reinicio y el proceso parte sin errores anteriores por incorporar. Escribamos $a^{(r)}$ para el estado tras $r$ recepciones, con $a^{(0)}=\alpha$.
+
+Tras $n$ emisiones se han procesado $r\le n$ llegadas. Denotemos por $P_n$ las $n-r$ predicciones pendientes y por $H_n$ el número de ellas que acabará fallando. Esta última cantidad solo se conoce retrospectivamente. Para $e_i$ indicador de fallo de la emisión $i$, sumar en orden de recepción da
+\begin{align*}
+ a^{(r)}-\alpha
+ &=\gamma\left(r\alpha-\sum_{i\notin P_n,\,i\le n}e_i\right),\\
+ \sum_{i=1}^n e_i
+ &=r\alpha+(\alpha-a^{(r)})/\gamma+H_n,\\
+ \boxed{\displaystyle\frac1n\sum_{i=1}^n e_i-\alpha
+ =\frac{\alpha-a^{(r)}}{\gamma n}+
+ \frac{H_n-\alpha(n-r)}{n}.}
+\end{align*}
+La última igualdad suma los fallos pendientes y resta $n\alpha$ antes de dividir. Usar directamente la identidad inmediata omitiría el segundo término.
+
+\begin{prop}
+Si hasta el instante examinado hay como máximo $B$ emisiones pendientes simultáneas, con conjuntos completos para $a\le0$ y vacíos para $a\ge1$, entonces
+\[
+ -\gamma B\le a^{(r)}\le 1+\gamma B,\qquad
+ \left|\frac1n\sum_{i=1}^n e_i-\alpha\right|
+ \le\frac{1+2\gamma B}{\gamma n}.
+\]
+\end{prop}
+\begin{proof}
+Para un estado negativo, retrocedamos al último paso en que era no negativo. Desde justo antes de cruzar cero hasta ahora, las bandas nuevas emitidas ya en estado negativo son completas. Ninguna genera fallos. Las únicas actualizaciones que pueden reducir el estado proceden de errores pendientes justo antes del cruce, incluido el que lo provoca. Hay a lo sumo $B$ y cada uno resta $\gamma(1-\alpha)\le\gamma$. Las demás actualizaciones lo aumentan. Esto prueba la cota inferior. Por encima de uno, a partir del último cruce ascendente solo las bandas antiguas pueden aportar aciertos que eleven el estado, a lo sumo $B$ incrementos de $\gamma\alpha\le\gamma$. Dentro de $[0,1]$ ambas cotas ya valen. Finalmente $|\alpha-a^{(r)}|\le1+\gamma B$ y $|H_n-\alpha(n-r)|\le n-r\le B$. Aplicamos la desigualdad triangular a la identidad.
+\end{proof}
+Si $B$ crece más despacio que $n$ y $\gamma$ permanece fijo, el lado derecho tiende a cero. No es una cota por grupo, de anchura ni de probabilidad para el próximo taxi. En el cuadro~\ref{tab:delay} se usa el máximo observado del número de viajes en espera, incluyendo salidas simultáneas. A nivel 80\,\%, el primer sumando es $(0{,}2-0{,}145)/(0{,}005\cdot98\,971)=11/98\,971$. El segundo vale $(3-0{,}2\cdot11)/98\,971$. Juntos explican una tasa de fallos de aproximadamente 0,20012.
+\begin{table}[htbp]\centering
+\begin{tabular}{rrrrrrr}\toprule
+Nivel (\%) & $B$ & $n-r$ & $H_n$ & $a^{(r)}$ & Fallos & Cota\\\midrule
+\filas tables/delay.tex
+\bottomrule\end{tabular}
+\caption{M7 en los 98\,971 viajes TLC. Estado al emitir la última predicción, tasa final de fallos y cota para su desviación absoluta del objetivo.}\label{tab:delay}
+\end{table}
+
+\section{Secuencia de cálculo y reproducción}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,>=stealth,
+ fase/.style={draw=azul,rounded corners=2pt,text width=3.1cm,align=center,minimum height=1.35cm,fill=azul!4},
+ paso/.style={draw=azul,rounded corners=2pt,text width=4cm,align=center,minimum height=1.2cm}]
+\node[fase] (tr) at (0,0) {Enero y febrero\\Ajustar árboles};
+\node[fase] (va) at (3.95,0) {Marzo\\Elegir parámetros};
+\node[fase] (ca) at (7.9,0) {Abril\\Calibrar de nuevo};
+\node[fase] (te) at (11.85,0) {Mayo y junio\\Evaluar por salida};
+\draw[->,azul,thick] (tr) -- (va);
+\draw[->,azul,thick] (va) -- (ca);
+\draw[->,azul,thick] (ca) -- (te);
+\node[paso] (a) at (.75,-2.45) {1. Recibir etiquetas\\con llegada anterior a $t$};
+\node[paso] (b) at (5.95,-2.45) {2. Actualizar ventanas\\y nivel adaptativo};
+\node[paso] (c) at (11.10,-2.45) {3. Emitir y guardar\\las bandas de $t$};
+\draw[->,azul,thick] (a) -- (b);
+\draw[->,azul,thick] (b) -- (c);
+\draw[->,azul,thick] (c.south) -- ++(0,-.55) -| (a.south);
+\node[fill=white] at (5.95,-3.6) {Avanzar a la siguiente salida};
+\end{tikzpicture}
+\caption{Particiones de 2024 y ciclo de evaluación. En cada inicialización quedan fuera las etiquetas aún desconocidas. La parte inferior se repite sin volver a entrenar.}\label{fig:pipeline}
+\end{figure}
+La figura~\ref{fig:pipeline} resume el orden. Para cada instante de salida $t$ seguimos este pseudocódigo.
+\begin{enumerate}
+\item Mientras la primera llegada sea anterior a $t$, extraerla por tiempo e identificador. Calcular su puntuación con los extremos originales y el error de M7 con la banda que se emitió. Actualizar solo los métodos adaptativos.
+\item Retirar de cada ventana las llegadas anteriores a $t-W$. Invertir las distribuciones usando los recuentos vigentes. Evaluar las salidas simultáneas sin intercalar llegadas.
+\item Guardar las predicciones, insertar las futuras finalizaciones en la cola y conservar al cambiar de día el índice, la cola, las ventanas, el nivel y las correcciones ya emitidas. El bucle no utiliza aleatoriedad.
+\item Al evaluar, incluir todos los viajes iniciados del conjunto de prueba, incluso los pendientes en la última salida. Calcular cada acierto y contrastar el IS con la suma de pérdidas cuantílicas.
+\end{enumerate}
+La ejecución de referencia usa Python 3.12.10, dos hilos de entrenamiento, semilla 2026 y ficheros Parquet. El repositorio incluye versiones en \path{requirements.txt}, la configuración efectiva en \path{configs/frozen.json} y los manifiestos mensuales \path{results/data1.json} a \path{results/data6.json}. Las huellas de los modelos son de sus ficheros de texto. Para los módulos congelados se normalizan saltos de línea antes de calcular SHA-256.
+
+La secuencia documentada en el repositorio reconstruye las tablas. Los resultados de la simulación están separados en \path{results/synthetic.csv}. Los del estudio principal se encuentran en \path{results/summary.csv}, \path{results/point.csv}, \path{results/groups.csv}, \path{results/daily.csv} y \path{results/paired.csv}. Para estratos con menos de cinco casos solo se da el tamaño. Las figuras empíricas se regeneran desde agregados. El módulo \path{taxi.delay} contrasta las bandas de M7 con el orden completo de recepción y verifica la inversión de M6 mediante sumas directas de pesos en 101 posiciones equiespaciadas por nivel.

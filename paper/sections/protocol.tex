@@ -4,7 +4,7 @@ El ajuste utiliza los 98\,991 viajes de enero y febrero terminados antes de marz
 
 \begin{description}
 \item[B0.] Cuantiles históricos por par de zonas y franja de tres horas. Si falta soporte probamos sucesivamente par de zonas, origen, franja y muestra completa. En celdas usamos la posición superior entre las que rodean el índice $(n-1)\tau$ contado desde cero. El último recurso global interpola.
-\item[B1.] Cinco modelos LightGBM, uno por nivel de la lista $0{,}05$, $0{,}10$, $0{,}50$, $0{,}90$, $0{,}95$. Cada ajuste suma 110 árboles de hasta 31 hojas, con paso 0,08 y mínimo configurado de 50 datos por hoja. B1 devuelve directamente los extremos ordenados.
+\item[B1.] Cinco modelos LightGBM \cite{lgb}, uno por nivel de la lista $0{,}05$, $0{,}10$, $0{,}50$, $0{,}90$, $0{,}95$. Cada ajuste suma 110 árboles de hasta 31 hojas, con paso 0,08 y mínimo configurado de 50 datos por hoja. B1 devuelve directamente los extremos ordenados.
 \item[M1 a M3.] Corrección simétrica sobre la mediana, CQR global y CQR por grupo, respectivamente. Sus umbrales permanecen fijos durante la evaluación.
 \item[M4 a M6.] CQR reciente global, reciente por grupo y mezcla de la sección~\ref{sec:mix}, con predictores idénticos y ventana común. M5 conserva el rango infinito cuando falta grupo.
 \item[M7.] ACI con retraso real de los viajes de la muestra. Cambia el nivel al recibir cada etiqueta y conserva la lista global de puntuaciones iniciales para invertirla.

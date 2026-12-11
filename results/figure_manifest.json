@@ -20,6 +20,11 @@
     "seed": 2026,
     "source": "results/hours.csv"
   },
+  "idea": {
+    "command": "latexmk -cd -pdf paper/main.tex",
+    "source": "paper/sections/summary.tex",
+    "type": "TikZ"
+  },
   "ley": {
     "command": "python -m taxi.theory",
     "nominal": 0.8,
@@ -41,6 +46,11 @@
     "seed": 2026,
     "source": "0.5 N(5,1) + 0.5 N(15,1), pérdida cuantílica"
   },
+  "pipeline": {
+    "command": "latexmk -cd -pdf paper/main.tex",
+    "source": "paper/sections/appendix.tex",
+    "type": "TikZ"
+  },
   "rango": {
     "command": "python -m taxi.diagrams",
     "nominal": 0.8,
@@ -54,6 +64,13 @@
     "pdf_sha256": "104df60427c065eda30ddc128e2e0f09f2b8b8adb75ddba6f430479fe346464d",
     "seed": 2026,
     "source": "Cronología y CDF con kappa=2"
+  },
+  "riesgo": {
+    "command": "python -m taxi.insight",
+    "nominal": 0.8,
+    "pdf_sha256": "88fa256df80a40edfb2acd26ff49ca96049945b81179f8a202525b6990e4703b",
+    "seed": 2026,
+    "source": "Uniformes de soportes 10 y 50, normal con escala variable"
   },
   "rutas": {
     "command": "python -m taxi.eda",

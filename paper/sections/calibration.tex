@@ -1,5 +1,5 @@
 \section{Calibrar por rangos}\label{sec:rank}
-La proposición~\ref{pr:pin} habla del riesgo poblacional. Para protegernos frente al error de estimación, separamos los datos de ajuste de otros $n$ pares de calibración. Con el predictor de mediana $\widehat m$ ya fijo calculamos $R_i=|T_i-\widehat m(X_i)|$. El método conforme dividido elige
+La proposición~\ref{pr:pin} habla del riesgo poblacional. Para protegernos frente al error de estimación, separamos los datos de ajuste de otros $n$ pares de calibración. Con el predictor de mediana $\widehat m$ ya fijo calculamos $R_i=|T_i-\widehat m(X_i)|$. El método conforme dividido \cite{lei} elige
 \begin{equation}\label{eq:k}
  k=\lceil(n+1)(1-\alpha)\rceil,\qquad
  q=\begin{cases}R_{(k)}&k\le n,\\+\infty&k=n+1,\end{cases}
@@ -12,7 +12,7 @@ Condicionados los datos de ajuste, supongamos que los $n$ pares de calibración 
 \begin{proof}
 Intercambiabilidad significa que permutar los índices no altera la ley conjunta. La independencia con igual ley basta, pero por ejemplo repetir una misma variable aleatoria en todas las posiciones también da simetría. Aplicar una función fija a cada par conserva esa propiedad.
 
-Sin empates, en cada rango hay un solo índice. Para un rango dado todos los índices tienen la misma probabilidad de ocuparlo, y la suma vale uno. Por tanto el rango del nuevo es uniforme sobre los $n+1$ puestos. Si su rango es a lo sumo $k$, al retirarlo el dato que ocupa el puesto $k$ de calibración queda por encima. Si es mayor, ya tiene al menos $k$ valores menores. Para $k=n+1$ el acierto es seguro. En consecuencia,
+Sin empates, en cada rango hay un solo índice. Para un rango dado todos los índices tienen la misma probabilidad de ocuparlo, y la suma vale uno. Por tanto el rango del nuevo es uniforme sobre los $n+1$ puestos. Si su rango es a lo sumo $k$, al retirarlo el dato que ocupa el puesto $k$ de calibración queda por encima, siempre que $k\le n$. Si es mayor, ya tiene al menos $k$ valores menores. Para $k=n+1$ el acierto es seguro. En consecuencia,
 \[
  \Prb(R_{n+1}\le q)=\sum_{j=1}^k\frac{1}{n+1}
  =\frac{k}{n+1}\ge1-\alpha.

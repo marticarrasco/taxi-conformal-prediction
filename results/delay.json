@@ -1,0 +1,20 @@
+{
+  "80": {
+    "conservative_bound": 0.0033545179901183176,
+    "error_rate": 0.2001192268442271,
+    "final": 0.14100000000000007,
+    "outstanding": 11,
+    "peak": 66,
+    "pending_errors": 3,
+    "state": 0.14500000000000007
+  },
+  "90": {
+    "conservative_bound": 0.0033545179901183176,
+    "error_rate": 0.1000899253316628,
+    "final": 0.055500000000002186,
+    "outstanding": 11,
+    "peak": 66,
+    "pending_errors": 2,
+    "state": 0.06000000000000219
+  }
+}

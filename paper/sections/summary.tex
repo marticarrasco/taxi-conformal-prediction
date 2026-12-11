@@ -1,0 +1,27 @@
+\begin{abstract}
+¿Cuántos minutos cuesta recuperar la cobertura de un intervalo cuando cambia la distribución de las duraciones? Derivamos la condición de densidades iguales para un intervalo mínimo interior y explicamos por qué falla como receta universal. Demostramos la garantía marginal de la calibración por rangos y estudiamos qué cambia cuando las etiquetas llegan fuera de orden. Comparamos bandas simétricas, cuantílicas y adaptativas en simulaciones y en una muestra temporal de taxis amarillos de Nueva York. En 98\,971 viajes de mayo y junio de 2024, con objetivo del 80\,\%, la regresión cuantílica conformalizada estática cubrió el 76,87\,\% con anchura media de 13,58 minutos. Mezclar puntuaciones recientes globales y de grupo elevó la cobertura al 79,70\,\% y la anchura a 14,45 minutos. La ventana global alcanzó el 79,92\,\% con 14,51 minutos. La mezcla evita algunos intervalos infinitos de la calibración por grupos, pero no ofrece una mejora uniforme. Una cobertura cercana a la nominal puede coexistir con fallos concentrados en las duraciones largas.
+
+\smallskip\noindent\textbf{Palabras clave.} Regresión cuantílica, predicción conforme, deriva temporal, etiquetas retrasadas, movilidad urbana.
+\end{abstract}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\small,>=stealth,
+ etapa/.style={draw=azul,fill=azul!4,rounded corners=3pt,align=center,text width=3cm,minimum height=1.35cm,inner sep=3pt}]
+\node[etapa] (x) at (0,0) {Salida\\$X=(O,D,H,S)$};
+\node[etapa] (y) at (3.95,0) {Ley buscada\\$T\mid X=x$};
+\node[etapa] (q) at (7.9,0) {Extremos\\$\widehat Q_x(0{,}1),\widehat Q_x(0{,}9)$};
+\node[etapa] (c) at (11.85,0) {Banda calibrada\\$[L(x),U(x)]$};
+\draw[->,azul,thick] (x) -- (y);
+\draw[->,azul,thick] (y) -- (q);
+\draw[->,azul,thick] (q) -- (c);
+\end{tikzpicture}
+\caption{Del destino declarado y el instante de salida al intervalo en minutos. Esquema conceptual para el nivel del 80\,\%. La ley es desconocida y sus cuantiles se estiman con viajes anteriores.}\label{fig:idea}
+\end{figure}
+\medskip
+\noindent\textcolor{azul}{\textbf{Cómo leer el estudio}}\par
+\smallskip
+\noindent Para entender por qué el intervalo central puede ser demasiado largo, empiece por la exponencial de la figura~\ref{fig:exp}. Para comparar métodos, lea el cuadro~\ref{tab:real} junto con la figura~\ref{fig:grupos}. El apéndice~\ref{sec:delay} explica por qué un buen promedio de cobertura no basta para justificar el uso del controlador en cada trayecto.
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\medskip
