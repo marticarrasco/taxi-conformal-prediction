@@ -1,0 +1,21 @@
+\section{Del registro al conjunto de evaluación}\label{sec:data}
+La fuente es Yellow Taxi de la Comisión de Taxis y Limusinas de Nueva York \cite{tlc,dict}. La comisión recoge registros de proveedores y advierte que su exactitud no está garantizada. De cada fichero mensual de 2024 elegimos sin reemplazo 50\,000 posiciones físicas con el generador de NumPy inicializado por el par (2026, mes). Leemos por lotes de 65\,536 filas solo los dos tiempos y las dos zonas. Un identificador suma al índice desde cero el mes multiplicado por $10^9$. Así podemos desempatar salidas sin recurrir a su duración. Las huellas de los ficheros son necesarias porque reordenar una fuente cambia la muestra.
+
+Interpretamos los tiempos sin desplazamiento horario como hora civil de Nueva York. Es un supuesto de análisis. El diccionario define los instantes del taxímetro, pero los tipos de los ficheros no codifican la zona horaria. El segundo domingo de marzo el reloj salta de las 02 a las 03 \cite{dst}. Excluimos viajes con salida anterior a las 03 del 10 de marzo y llegada desde las 02 de esa fecha. Así evitamos sumar una hora ficticia. La variable respuesta es la diferencia en segundos dividida por 60.
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}\toprule
+Mes & Muestra & Nulos & Mes ajeno & $T\le0$ & Zona & Salto & Válidos & $>180$ & Rep.\\\midrule
+\filas tables/flujo.tex
+\bottomrule\end{tabular}
+\caption{Registros TLC. Las cinco exclusiones son sucesivas. Las dos últimas columnas son diagnósticos dentro de los válidos, en viajes.}\label{tab:flow}
+\end{table}
+El cuadro~\ref{tab:flow} permite reconstruir el denominador por resta. Se exige que la salida pertenezca al mes y que ambas zonas tengan distrito identificado en el catálogo, excluidas las claves 264 y 265. Contamos como repetición cada coincidencia adicional de las cuatro columnas. Dos taxis distintos pueden compartirlas, por lo que conservamos esas filas. Tampoco eliminamos duraciones superiores a tres horas. Esta definición de la población, que exige duración positiva observada, limita la extrapolación a todos los viajes iniciados.
+
+\graf{1}{rutas}{Muestra TLC, con tamaños del cuadro~\ref{tab:flow}. Acumuladas de enero a marzo hasta 70 minutos, calculadas con toda la cola. A la derecha, los diez pares de zonas con más observaciones de enero y febrero.}
+\graf{1}{horas}{Enero y febrero de 2024, 99\,003 registros válidos de TLC antes del embargo. Cada casilla resume una hora de un día de la semana, de lunes a domingo. Las escalas de ambas leyendas se expresan en minutos.}
+En la figura~\ref{fig:rutas} el recorrido $237\to236$ aparece 730 veces, mientras que muchas combinaciones apenas se repiten. La mediana muestral pasa de 11,58 minutos en enero a 12,42 en marzo. En la figura~\ref{fig:horas}, el panel derecho resta los cuantiles empíricos 0,9 y 0,1. Un color intenso indica dispersión, incluso si la mediana es moderada. Los gráficos describen la muestra y no identifican un efecto del tráfico.
+
+\subsection{Cortes y disponibilidad}
+Reservamos enero y febrero para ajustar predictores, marzo para elegir parámetros, abril para calibrar desde cero y mayo y junio para la evaluación cronológica. Los cortes caen a medianoche local del primer día. Al ajustar un predictor o inicializar un calibrador, una llegada en el propio corte queda fuera por embargo. El mes de evaluación depende de la salida. Un viaje que termine en julio seguirá puntuando si comenzó en junio y figura en el fichero correspondiente. En una aplicación real la etiqueta puede llegar después del apagado del taxímetro, una demora adicional que no modelamos.

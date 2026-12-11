@@ -14,10 +14,14 @@
 \caption{#3}\label{fig:#2}\end{figure}}
 \title{\textcolor{azul}{¿Cuánto durará el viaje?}\\[5pt]\large Intervalos de predicción bajo cambios de distribución\\en los taxis amarillos de Nueva York}
 \author{}\date{}
+\makeatletter
+\let\filas\@@input
+\makeatother
 \begin{document}
 \maketitle
 \input{sections/intro}
 \input{sections/quantiles}
+\input{sections/sample}
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

@@ -6,6 +6,13 @@
     "seed": 2026,
     "source": "Exp(0.1)"
   },
+  "horas": {
+    "command": "python -m taxi.eda",
+    "nominal": null,
+    "pdf_sha256": "a4a7046c2b186f1855b83ee573fba61baed07b9a1a4ab9fcdb25dbf7f1e93d44",
+    "seed": 2026,
+    "source": "results/hours.csv"
+  },
   "ley": {
     "command": "python -m taxi.theory",
     "nominal": 0.8,
@@ -19,5 +26,12 @@
     "pdf_sha256": "a3e1284f10dea34ec579805f7e9ef220ebb1f6adef49d1598dac0ecb2f338855",
     "seed": 2026,
     "source": "0.5 N(5,1) + 0.5 N(15,1), pérdida cuantílica"
+  },
+  "rutas": {
+    "command": "python -m taxi.eda",
+    "nominal": null,
+    "pdf_sha256": "9e8f16bd3e86db904c13dc728280c9ac21fa308e6813176ecd4308a8c1fb89a7",
+    "seed": 2026,
+    "source": "results/data1..3.json, results/routes.csv"
   }
 }

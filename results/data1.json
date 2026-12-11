@@ -1,0 +1,76 @@
+{
+  "command": "python -m taxi.data 1",
+  "file": {
+    "bytes": 49961641,
+    "downloaded_utc": "2026-12-11T23:19:38.575840+00:00",
+    "rows": 2964624,
+    "schema": "VendorID: int32\ntpep_pickup_datetime: timestamp[us]\ntpep_dropoff_datetime: timestamp[us]\npassenger_count: int64\ntrip_distance: double\nRatecodeID: int64\nstore_and_fwd_flag: large_string\nPULocationID: int32\nDOLocationID: int32\npayment_type: int64\nfare_amount: double\nextra: double\nmta_tax: double\ntip_amount: double\ntolls_amount: double\nimprovement_surcharge: double\ntotal_amount: double\ncongestion_surcharge: double\nAirport_fee: double",
+    "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet"
+  },
+  "flow": {
+    "dst": 0,
+    "month": 1,
+    "over180": 33,
+    "positive": 10,
+    "repeated": 10,
+    "sample": 50000,
+    "time": 0,
+    "valid": 49465,
+    "zones": 524
+  },
+  "hourly": [
+    1276,
+    828,
+    652,
+    372,
+    260,
+    335,
+    740,
+    1360,
+    1947,
+    2127,
+    2280,
+    2534,
+    2748,
+    2809,
+    3076,
+    3109,
+    3180,
+    3540,
+    3606,
+    3104,
+    2665,
+    2650,
+    2399,
+    1868
+  ],
+  "lookup": {
+    "bytes": 12331,
+    "downloaded_utc": "2026-12-11T23:19:33.176659+00:00",
+    "schema": [
+      "LocationID",
+      "Borough",
+      "Zone",
+      "service_zone"
+    ],
+    "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+    "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+  },
+  "month": 1,
+  "processed": "e42ad0402d522cd3c6a593e349168dafb3921a7a0d632706102615c342734ab7",
+  "python": "3.12.10",
+  "seconds": 5.962,
+  "seed": 2026,
+  "source": "6b4877a065f3ee94c866f2149cef481701f2a2a8775e3cc52b58a2f8906734fe",
+  "status": "verified",
+  "versions": {
+    "lightgbm": "4.7.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "scipy": "1.18.1",
+    "sortedcontainers": "2.4.0"
+  }
+}

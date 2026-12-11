@@ -9,7 +9,7 @@ Estudiar el compromiso entre cobertura y longitud de intervalos predictivos, con
 Fuente: [NYC Taxi & Limousine Commission, Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Se pretende utilizar registros históricos de Yellow Taxi y particiones cronológicas. Los datos brutos no se distribuyen en este repositorio.
 
 ## Estado
-El [manuscrito en desarrollo](paper/main.pdf) desarrolla los intervalos de longitud mínima y la pérdida cuantílica. La [configuración inicial](configs/initial.yaml) define las particiones propuestas. Aún no se han evaluado datos reales.
+El [manuscrito en desarrollo](paper/main.pdf) desarrolla los intervalos de longitud mínima y la pérdida cuantílica. La [configuración inicial](configs/initial.yaml) define las particiones propuestas. El análisis descriptivo cubre enero a marzo. [Manifiesto de enero](results/data1.json) y [resúmenes por hora](results/hours.csv).
 
 ## Reproducción
 
@@ -19,6 +19,10 @@ Con Python 3.12 en un entorno virtual activo, desde el directorio del repositori
 python -m pip install -e .
 python -m taxi smoke
 python -m taxi.theory
+python -m taxi.data 1
+python -m taxi.data 2
+python -m taxi.data 3
+python -m taxi.eda
 python -m pytest -q
 latexmk -cd -pdf paper/main.tex
 ```
